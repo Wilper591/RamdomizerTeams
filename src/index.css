@@ -1,0 +1,191 @@
+/* Reset y tipografía */
+:root{
+  --bg: #0f1724;
+  --card: #0b1220;
+  --muted: #9aa4b2;
+  --accent: #27a141;
+  --accent-2: #60a5fa;
+  --danger: #ef4444;
+  --glass: rgba(255,255,255,0.03);
+  --white: #ffffff;
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  font-family: Inter, Roboto, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, #071226 0%, #071634 100%);
+  color:#e6eef6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding:24px;
+}
+
+/* Contenedor principal */
+.app{
+  max-width:920px;
+  margin:0 auto;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:12px;
+  padding:20px;
+  box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* Header */
+.app h1{
+  margin:0 0 12px 0;
+  font-size:40px;
+  color:var(--white);
+  text-align: center;
+}
+
+/* Formulario de entrada */
+.controls{
+  margin: 20px;
+}
+.controls label{font-weight:600;color:var(--white);font-size:20px}
+.controls input{
+  flex:1;
+  padding:10px 12px;
+  margin: 10px;
+  background:var(--glass);
+  border:1px solid rgba(255,255,255,0.04);
+  color:inherit;
+  border-radius:8px;
+  outline:none;
+  list-style: none;
+}
+.controls input:focus{
+  box-shadow:0 0 0 4px rgba(96,165,250,0.08);
+  border-color: rgba(96,165,250,0.6);
+}
+
+/* Botones */
+button{
+  padding:9px 12px;
+  border-radius:8px;
+  border: none;
+  cursor:pointer;
+  font-weight:600;
+  color:#031026;
+  background:var(--accent);
+  transition: transform .08s ease, opacity .12s;
+}
+button:hover{transform:translateY(-1px);opacity:0.98}
+button:active{transform:translateY(0)}
+button.secondary{
+  background:#ffffff12;
+  color:var(--white);
+  border:1px solid rgba(96,165,250,0.08);
+}
+
+/* Listado de players */
+.resultados{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.containterPlayers {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.players{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin:12px 0 18px 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.015), transparent);
+  padding:12px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.02);
+}
+.players h2{margin:0 0 8px 0;font-size:16px}
+.players ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.players li{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:8px 10px;
+  background: rgba(84, 163, 48, 0.986);
+  border-radius:8px;
+  font-weight:600;
+  color:#dbe9f8;
+  list-style: none;
+}
+.players li button{
+  background:var(--danger);
+  color:white;
+  padding:6px 8px;
+  margin: 0px 6px;
+  border-radius:6px;
+  font-weight:700;
+}
+.players button {
+  margin: 6px 0px
+}
+
+/* Sección de equipos */
+.teamA {
+  color: var(--accent);
+}
+.teamB {
+  color: var(--danger);
+}
+.teams{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  justify-content: space-evenly;
+  gap:14px;
+  margin-top:18px;
+  flex-wrap:wrap;
+}
+.team{
+  flex:1 1 44%;
+  min-width:260px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.008));
+  border-radius:10px;
+  padding:12px;
+  border:1px solid rgba(255,255,255,0.02);
+}
+.team h2{
+  margin:0 0 8px 0;
+  font-size:30px;
+  text-align:center;
+}
+
+/* Listas de equipo */
+.team ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.team li{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px;
+  border-radius:8px;
+  background: rgba(0,0,0,0.15);
+  font-weight:700;
+}
+
+/* Badge para posición */
+.pos{
+  min-width:86px;
+  text-align:center;
+  padding:6px 8px;
+  border-radius:8px;
+  font-size:20px;
+  font-weight:800;
+  color: var(--white);
+}
+.pos.TOP{background:linear-gradient(90deg,#60a5fa,#3b82f6)}
+.pos.JUNGLE{background:linear-gradient(90deg,#34d399,#10b981)}
+.pos.MID{background:linear-gradient(90deg,#f59e0b,#f97316)}
+.pos.ADC{background:linear-gradient(90deg,#a78bfa,#7c3aed)}
+.pos.SUPPORT{background:linear-gradient(90deg,#f472b6,#fb7185)}
+
+/* Responsive */
+@media (max-width:720px){
+  .teams{flex-direction:column}
+  .team{flex-basis:100%}
+}
